@@ -1,0 +1,14 @@
+---
+import Base from '@/layouts/Base.astro';
+import { Navbar } from '@/components/Navbar';
+import { ProjectsLanding } from '@/components/ProjectsLanding';
+import { Footer } from '@/components/Footer';
+---
+
+<Base title="Proyectos | WaveFrame Studio">
+  <Navbar client:load />
+  <main class="flex-1">
+    <ProjectsLanding client:load />
+  </main>
+  <Footer client:visible />
+</Base>

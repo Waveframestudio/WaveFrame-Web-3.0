@@ -1,0 +1,14 @@
+---
+import Base from '@/layouts/Base.astro';
+import { Navbar } from '@/components/Navbar';
+import { TermsPage } from '@/components/TermsPage';
+import { Footer } from '@/components/Footer';
+---
+
+<Base title="Términos y Condiciones | WaveFrame Studio">
+  <Navbar client:load />
+  <main class="flex-1">
+    <TermsPage client:load />
+  </main>
+  <Footer client:visible />
+</Base>

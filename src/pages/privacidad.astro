@@ -1,0 +1,14 @@
+---
+import Base from '@/layouts/Base.astro';
+import { Navbar } from '@/components/Navbar';
+import { PrivacyPage } from '@/components/PrivacyPage';
+import { Footer } from '@/components/Footer';
+---
+
+<Base title="Política de Privacidad | WaveFrame Studio">
+  <Navbar client:load />
+  <main class="flex-1">
+    <PrivacyPage client:load />
+  </main>
+  <Footer client:visible />
+</Base>

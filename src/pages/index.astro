@@ -1,0 +1,27 @@
+---
+import Base from '@/layouts/Base.astro';
+import { Navbar } from '@/components/Navbar';
+import { Hero } from '@/components/Hero';
+import { Features } from '@/components/Features';
+import { Showcase, ShowcaseCubeSection } from '@/components/Showcase';
+import { BurnIntro } from '@/components/BurnIntro';
+import { AboutSection } from '@/components/AboutSection';
+import { ProjectsSection } from '@/components/ProjectsSection';
+import { CTASection } from '@/components/CTASection';
+import { Footer } from '@/components/Footer';
+---
+
+<Base>
+  <BurnIntro client:load />
+  <Navbar client:load />
+  <main>
+    <Hero client:load />
+    <ProjectsSection client:visible />
+    <Features client:visible />
+    <Showcase client:visible />
+    <CTASection client:visible />
+    <AboutSection client:visible />
+    <ShowcaseCubeSection client:visible />
+  </main>
+  <Footer client:visible />
+</Base>

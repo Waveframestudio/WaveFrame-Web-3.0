@@ -1,0 +1,16 @@
+# robots.txt para WaveFrame Studio (https://waveframe.com.ar)
+
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /private/
+
+# Sitemap oficial
+Sitemap: https://waveframe.com.ar/sitemap.xml
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /

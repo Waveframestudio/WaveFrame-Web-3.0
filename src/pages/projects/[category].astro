@@ -1,0 +1,24 @@
+---
+import Base from '@/layouts/Base.astro';
+import { Navbar } from '@/components/Navbar';
+import { ProjectsLanding } from '@/components/ProjectsLanding';
+import { Footer } from '@/components/Footer';
+
+export function getStaticPaths() {
+  return [
+    { params: { category: 'webs' } },
+    { params: { category: 'apps' } },
+    { params: { category: 'games' } },
+  ];
+}
+
+const { category } = Astro.params;
+---
+
+<Base title={`Proyectos — ${category?.toUpperCase()} | WaveFrame Studio`}>
+  <Navbar client:load />
+  <main class="flex-1">
+    <ProjectsLanding client:load categoryProp={category} />
+  </main>
+  <Footer client:visible />
+</Base>

@@ -1,0 +1,14 @@
+---
+import Base from '@/layouts/Base.astro';
+import { Navbar } from '@/components/Navbar';
+import { FAQPage } from '@/components/FAQPage';
+import { Footer } from '@/components/Footer';
+---
+
+<Base title="Preguntas Frecuentes | WaveFrame Studio">
+  <Navbar client:load />
+  <main class="flex-1">
+    <FAQPage client:load />
+  </main>
+  <Footer client:visible />
+</Base>

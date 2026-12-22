@@ -1,0 +1,144 @@
+---
+import '@/index.css';
+import ShaderBackground from '@/components/ShaderBackground.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonical?: string;
+}
+
+const {
+  title = 'WaveFrame Studio | Desarrollo Web, Apps y Software a Medida en Argentina',
+  description = 'WaveFrame Studio (waveframe.com.ar) es una agencia de desarrollo de software, páginas web de alto rendimiento, aplicaciones móviles, sistemas a medida y automatización con IA en Argentina.',
+  canonical = `https://waveframe.com.ar${Astro.url.pathname}`,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es-AR" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Primary Brand & SEO Meta Tags -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content="WaveFrame Studio, WaveFrame, Wave Frame Studio, waveframe.com.ar, desarrollo web Argentina, desarrollo de software a medida, aplicaciones móviles, landing pages, bots IA, agencia digital" />
+    <meta name="author" content="WaveFrame Studio" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="geo.region" content="AR" />
+    <meta name="theme-color" content="#060c14" />
+
+    <!-- Canonical & Hreflang -->
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="es-AR" href="https://waveframe.com.ar/" />
+    <link rel="alternate" hreflang="es" href="https://waveframe.com.ar/" />
+    <link rel="alternate" hreflang="x-default" href="https://waveframe.com.ar/" />
+
+    <!-- Icons & Manifest -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="WaveFrame Studio" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="https://waveframe.com.ar/og-image.png" />
+    <meta property="og:image:alt" content="WaveFrame Studio - Desarrollo de Software" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={canonical} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="https://waveframe.com.ar/og-image.png" />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://waveframe.com.ar/#organization",
+            "name": "WaveFrame Studio",
+            "alternateName": ["WaveFrame", "Wave Frame Studio", "WaveFrame Studio Argentina"],
+            "url": "https://waveframe.com.ar/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://waveframe.com.ar/icon.png",
+              "width": 512,
+              "height": 512
+            },
+            "image": "https://waveframe.com.ar/og-image.png",
+            "description": "WaveFrame Studio es un estudio de desarrollo de software a medida, páginas web de alto rendimiento, aplicaciones móviles, sistemas ERP y bots de automatización con IA en Argentina.",
+            "telephone": "+5491163704522",
+            "areaServed": { "@type": "Country", "name": "Argentina" },
+            "sameAs": [
+              "https://www.instagram.com/waveframe.studio",
+              "https://www.linkedin.com/company/110369081/"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://waveframe.com.ar/#website",
+            "url": "https://waveframe.com.ar/",
+            "name": "WaveFrame Studio",
+            "alternateName": "WaveFrame",
+            "publisher": { "@id": "https://waveframe.com.ar/#organization" },
+            "inLanguage": "es-AR"
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="bg-background text-foreground antialiased overflow-x-hidden">
+    <!-- Ultra-lightweight WebGL GLSL atmospheric shader background -->
+    <ShaderBackground />
+
+    <!-- Zero-lag GPU-only cursor glow (desktop only) -->
+    <div
+      id="cursor-glow"
+      aria-hidden="true"
+      class="fixed top-0 left-0 pointer-events-none z-0 w-[400px] h-[400px] rounded-full hidden md:block"
+      style="background: radial-gradient(circle, oklch(0.74 0.18 195 / 0.05) 0%, transparent 70%); transform: translate3d(-9999px, -9999px, 0); will-change: transform;"
+    ></div>
+
+    <div class="relative z-10 min-h-screen flex flex-col">
+      <slot />
+    </div>
+
+    <script>
+      // Lightweight rAF cursor glow: zero GSAP tween spam, pure compositor transform
+      const glow = document.getElementById('cursor-glow');
+      if (glow && window.matchMedia('(pointer: fine)').matches) {
+        let tx = -9999, ty = -9999, cx = -9999, cy = -9999, raf = 0;
+        const tick = () => {
+          cx += (tx - cx) * 0.12;
+          cy += (ty - cy) * 0.12;
+          glow.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+          if (Math.abs(tx - cx) > 0.5 || Math.abs(ty - cy) > 0.5) {
+            raf = requestAnimationFrame(tick);
+          } else {
+            raf = 0;
+          }
+        };
+        window.addEventListener('pointermove', (e) => {
+          tx = e.clientX - 200;
+          ty = e.clientY - 200;
+          if (!raf) raf = requestAnimationFrame(tick);
+        }, { passive: true });
+      }
+    </script>
+  </body>
+</html>

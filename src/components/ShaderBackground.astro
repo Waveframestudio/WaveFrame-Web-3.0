@@ -1,0 +1,139 @@
+---
+/**
+ * Minimal drifting starfield & ember-spark shader background
+ * inspired by the stars left behind by BurnConfirm.
+ * Deep #060c14 base, subtle twinkling cyan/indigo/white specks, 60fps.
+ */
+---
+
+<canvas
+  id="wf-shader-bg"
+  aria-hidden="true"
+  class="fixed inset-0 w-full h-full pointer-events-none z-0"
+></canvas>
+
+<script>
+  const canvas = document.getElementById('wf-shader-bg') as HTMLCanvasElement | null;
+  if (canvas) {
+    const gl = canvas.getContext('webgl', {
+      alpha: false,
+      antialias: false,
+      depth: false,
+      stencil: false,
+      powerPreference: 'high-performance',
+    });
+
+    if (gl) {
+      const vertSrc = `
+        attribute vec2 aPos;
+        void main() { gl_Position = vec4(aPos, 0.0, 1.0); }
+      `;
+
+      const fragSrc = `
+        precision mediump float;
+        uniform vec2 uRes;
+        uniform float uTime;
+        uniform float uScroll;
+
+        float hash(vec2 p) {
+          p = fract(p * vec2(123.34, 456.21));
+          p += dot(p, p + 45.32);
+          return fract(p.x * p.y);
+        }
+
+        float speck(vec2 q, float sc, float sp, float sd, float dens, out float r2) {
+          vec2 g = q * sc + vec2(sin(uTime * 0.4 + sd) * 0.15, uTime * sp + uScroll * sc * 0.12) + sd * 13.7;
+          vec2 c = floor(g);
+          vec2 f = fract(g) - 0.5;
+          float r = hash(c + sd);
+          r2 = hash(c * 1.7 + sd + 5.3);
+          vec2 o = (vec2(hash(c + 1.3), hash(c + 7.9)) - 0.5) * 0.65;
+          float sz = mix(0.035, 0.15, r2 * r2);
+          float m = 1.0 - smoothstep(sz * 0.25, sz, length(f - o));
+          return m * step(r, dens);
+        }
+
+        void main() {
+          vec2 q = (gl_FragCoord.xy - 0.5 * uRes) / min(uRes.x, uRes.y);
+          vec3 col = vec3(0.0235, 0.047, 0.0784); // #060c14
+
+          vec3 cCyan   = vec3(0.24, 0.84, 0.96);
+          vec3 cIndigo = vec3(0.45, 0.35, 1.00);
+          vec3 cWhite  = vec3(0.92, 0.98, 1.00);
+
+          float r2, m;
+          m = speck(q, 18.0, 0.08, 1.0, 0.06, r2);
+          col += mix(cCyan, cWhite, r2) * m * (0.45 + 0.55 * sin(uTime * 1.8 + r2 * 40.0)) * 0.55;
+
+          m = speck(q, 32.0, 0.13, 2.0, 0.07, r2);
+          col += mix(cIndigo, cCyan, r2) * m * (0.45 + 0.55 * sin(uTime * 2.4 + r2 * 31.0)) * 0.45;
+
+          m = speck(q, 54.0, 0.05, 3.0, 0.08, r2);
+          col += mix(cWhite, cCyan, r2 * 0.6) * m * (0.5 + 0.5 * sin(uTime * 1.4 + r2 * 23.0)) * 0.35;
+
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `;
+
+      const compile = (type: number, src: string) => {
+        const s = gl.createShader(type)!;
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        return s;
+      };
+
+      const program = gl.createProgram()!;
+      gl.attachShader(program, compile(gl.VERTEX_SHADER, vertSrc));
+      gl.attachShader(program, compile(gl.FRAGMENT_SHADER, fragSrc));
+      gl.linkProgram(program);
+      gl.useProgram(program);
+
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      const aPos = gl.getAttribLocation(program, 'aPos');
+      gl.enableVertexAttribArray(aPos);
+      gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+      const uRes = gl.getUniformLocation(program, 'uRes');
+      const uTime = gl.getUniformLocation(program, 'uTime');
+      const uScroll = gl.getUniformLocation(program, 'uScroll');
+
+      const resize = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+        const w = Math.max(1, Math.floor(window.innerWidth * dpr));
+        const h = Math.max(1, Math.floor(window.innerHeight * dpr));
+        canvas.width = w;
+        canvas.height = h;
+        gl.viewport(0, 0, w, h);
+        gl.uniform2f(uRes, w, h);
+      };
+      resize();
+      window.addEventListener('resize', resize, { passive: true });
+
+      let scrollY = 0;
+      const onScroll = () => {
+        const max = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+        scrollY = window.scrollY / max;
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const start = performance.now();
+      let last = 0;
+      const FRAME_MS = 1000 / 60;
+
+      const render = (now: number) => {
+        if (!reduceMotion) requestAnimationFrame(render);
+        if (document.hidden) return;
+        if (!reduceMotion && now - last < FRAME_MS) return;
+        last = now;
+        gl.uniform1f(uTime, (now - start) * 0.001);
+        gl.uniform1f(uScroll, scrollY);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      };
+      requestAnimationFrame(render);
+    }
+  }
+</script>
