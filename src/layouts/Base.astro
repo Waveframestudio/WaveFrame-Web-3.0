@@ -9,8 +9,8 @@ interface Props {
 }
 
 const {
-  title = 'WaveFrame Studio | Desarrollo Web, Apps y Software a Medida en Argentina',
-  description = 'WaveFrame Studio (waveframe.com.ar) es una agencia de desarrollo de software, páginas web de alto rendimiento, aplicaciones móviles, sistemas a medida y automatización con IA en Argentina.',
+  title = 'WaveFrame Studio | Webs, Apps, Tiendas Online y Sistemas a Medida',
+  description = 'Desarrollamos páginas web rápidas, tiendas online, bots de WhatsApp y sistemas a medida en Argentina para que tu marca venda más y crezca en internet.',
   canonical = `https://waveframe.com.ar${Astro.url.pathname}`,
 } = Astro.props;
 ---
@@ -53,15 +53,19 @@ const {
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content="https://waveframe.com.ar/og-image.png" />
-    <meta property="og:image:alt" content="WaveFrame Studio - Desarrollo de Software" />
+    <meta property="og:image" content="https://waveframe.com.ar/og-image.jpg?v=3" />
+    <meta property="og:image:secure_url" content="https://waveframe.com.ar/og-image.jpg?v=3" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:alt" content="WaveFrame Studio — Webs, apps y sistemas que vuelan" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content={canonical} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content="https://waveframe.com.ar/og-image.png" />
+    <meta name="twitter:image" content="https://waveframe.com.ar/og-image.jpg?v=3" />
 
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
@@ -97,6 +101,23 @@ const {
             "alternateName": "WaveFrame",
             "publisher": { "@id": "https://waveframe.com.ar/#organization" },
             "inLanguage": "es-AR"
+          },
+          {
+            "@type": "ProfessionalService",
+            "@id": "https://waveframe.com.ar/#service",
+            "name": "WaveFrame Studio",
+            "url": "https://waveframe.com.ar/",
+            "image": "https://waveframe.com.ar/og-image.png",
+            "telephone": "+5491163704522",
+            "priceRange": "$$",
+            "areaServed": "Argentina",
+            "serviceType": [
+              "Desarrollo Web",
+              "Tiendas Online y E-Commerce",
+              "Aplicaciones Web y Móviles",
+              "Sistemas de Venta y Stock a Medida",
+              "Bots de WhatsApp y Automatización con IA"
+            ]
           }
         ]
       }

@@ -1,5 +1,5 @@
 import { useLanguage } from "@/lib/LanguageContext"
-import { FooterPlanet } from "./FooterPlanet"
+import { FooterBalatro } from "./FooterBalatro"
 
 export function Footer() {
   const { language } = useLanguage()
@@ -45,8 +45,8 @@ export function Footer() {
 
   return (
     <footer className="relative border-t border-white/5 pt-16 pb-8 md:py-24 overflow-hidden bg-transparent">
-      <div className="absolute inset-0 z-0 opacity-60 pointer-events-none">
-        <FooterPlanet />
+      <div className="absolute inset-0 z-0 opacity-75 pointer-events-none">
+        <FooterBalatro />
       </div>
       <div className="absolute inset-0 bg-grid opacity-5 mask-radial pointer-events-none" />
       <div className="relative max-w-7xl mx-auto px-6 z-20">
