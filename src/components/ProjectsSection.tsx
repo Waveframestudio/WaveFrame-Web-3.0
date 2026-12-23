@@ -19,15 +19,13 @@ const projectsRow1: ProjectItem[] = [
   { name: "Strong Gym", image: "/projects/StrongGym.jpeg", link: "#" },
   { name: "Kiruki Make It Happen", image: "/projects/kiruki.png", link: "https://kiruki-makeit.netlify.app/" },
   { name: "Wave Barber", image: "/projects/wave-barber.png", link: "https://wave-barbershop.netlify.app/" },
+  { name: "Coronel & Asociados", image: "/projects/CoronelyAsociados.png", link: "https://coronelasociados.ar" },
+  { name: "WaveRacing", image: "/projects/waveracing.jpg", link: "https://wave-racing.netlify.app" },
 ]
 
 const projectsRow2: ProjectItem[] = [
   { name: "Landing Crunchy - Mi Gusto x Flamin' Hot", image: "/projects/landing-crunchy.png", link: "https://migusto.com.ar/crunchy/" },
-  { name: "QR Generator", image: "/projects/qr-generator.png", link: "https://www.migusto.com.ar/tools/QR/" },
   { name: "AURA Social App", video: "/projects/AURA.mp4", link: "/projects/apps" },
-  { name: "Password Generator", video: "/projects/passgen.mp4", link: "/projects/apps" },
-  { name: "Realtime Translate", image: "/projects/translate.png", link: "#" },
-  { name: "Massive email sender", image: "/projects/massive-emailsystem.png", link: "#" },
   { name: "Photo Party App", image: "/projects/photo-party.png", link: "https://mis15bianca-recuerdos.netlify.app/" },
 ]
 
@@ -68,15 +66,15 @@ export function ProjectsSection() {
 
       <div className="relative z-10 flex flex-col gap-6 overflow-hidden">
         {/* Fila 1 - Izquierda a Derecha */}
-        <div className="flex gap-6 w-max animate-marquee hover:[animation-play-state:paused]">
+        <div className="flex gap-6 w-max animate-marquee md:hover:[animation-play-state:paused]">
           {[...projectsRow1, ...projectsRow1].map((project, i) => (
             <ProjectCard key={`r1-${i}`} project={project} />
           ))}
         </div>
 
         {/* Fila 2 - Derecha a Izquierda */}
-        <div className="flex gap-6 w-max animate-marquee-reverse hover:[animation-play-state:paused]">
-          {[...projectsRow2, ...projectsRow2].map((project, i) => (
+        <div className="flex gap-6 w-max animate-marquee-reverse md:hover:[animation-play-state:paused]">
+          {[...projectsRow2, ...projectsRow2, ...projectsRow2, ...projectsRow2].map((project, i) => (
             <ProjectCard key={`r2-${i}`} project={project} />
           ))}
         </div>
@@ -88,9 +86,13 @@ export function ProjectsSection() {
 function ProjectCard({ project }: { project: ProjectItem }) {
   const videoRef = useRef<HTMLVideoElement>(null)
 
+  const isExternal = project.link.startsWith("http")
+
   return (
     <a 
       href={project.link}
+      target={isExternal ? "_blank" : undefined}
+      rel={isExternal ? "noopener noreferrer" : undefined}
       onMouseEnter={() => {
         if (videoRef.current) {
           videoRef.current.play().catch(() => {})
@@ -120,6 +122,7 @@ function ProjectCard({ project }: { project: ProjectItem }) {
           alt={project.name} 
           className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
           loading="lazy"
+          decoding="async"
         />
       )}
       <div className="absolute inset-0 bg-gradient-to-t from-[#060c14] via-[#060c14]/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
